@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Tilty | Bass house de Joinville</title>
+<meta name="description" content="DJ Tilty, bass house de Joinville. Ouça as faixas originais, veja a agenda e entre em contato.">
+<meta name="theme-color" content="#111111">
+<meta property="og:title" content="DJ Tilty">
+<meta property="og:description" content="Bass house de Joinville. Ouça as faixas.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<link rel="icon" href="img/tilty-rosto.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,200;1,800&family=Quicksand:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#musicas">Ir para as músicas</a>
+
+<header class="topo">
+  <a class="logo" href="#inicio" aria-label="Tilty, início">TIL<b>TY</b></a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Principal">
+    <a href="#musicas">Músicas</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <picture>
+      <source media="(max-width:760px)" srcset="img/tilty-hero-m.webp">
+      <img class="foto" src="img/tilty-hero.webp" width="1599" height="2000" alt="DJ Tilty de óculos escuros, moletom claro e corrente, em preto e branco" fetchpriority="high">
+    </picture>
+    <div class="chamada">
+      <svg class="sinal" viewBox="0 0 40 18" aria-hidden="true"><path d="M1 2l6 14 5-14 5 14 5-14 5 14 5-14 5 14"/></svg>
+      <h1>DJ Tilty<br>Bass house<br><span>De Joinville</span></h1>
+      <p class="disponivel"><a href="#musicas">Disponível agora</a></p>
+      <div class="acoes">
+        <button class="pilula" id="tocar-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg><span>Tocar</span></button>
+        <ul class="plataformas" aria-label="Plataformas"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="musicas">
+    <div class="cabeca"><h2>Músicas</h2><p id="total"></p></div>
+    <ul class="lista" id="lista"></ul>
+  </section>
+
+  <section class="bloco" id="labels">
+    <div class="cabeca"><h2>Labels</h2><p>Por onde lanço minhas músicas</p></div>
+    <ul class="selos" id="selos"></ul>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <img src="img/tilty-sobre.webp" width="1600" height="2000" loading="lazy" alt="DJ Tilty sentado, de óculos escuros e moletom claro, em preto e branco">
+    <div>
+      <h2>Sobre</h2>
+      <p>Residente de Joinville, DJ Tilty vem crescendo na cena com suas próprias faixas, todas em original mix.</p>
+      <p>A linha é o bass house, e o objetivo é claro: conquistar cada vez mais espaço na música.</p>
+      <a class="pilula" href="#musicas">Ver músicas</a>
+    </div>
+  </section>
+
+  <section class="bloco" id="agenda">
+    <div class="cabeca"><h2>Agenda</h2></div>
+    <ul class="lista" id="datas"></ul>
+  </section>
+
+  <section class="bloco contato" id="contato">
+    <h2>Leve o Tilty<br><span>Para sua festa</span></h2>
+    <div class="canais" id="canais"></div>
+    <ul class="plataformas grandes" aria-label="Plataformas"></ul>
+  </section>
+</main>
+
+<footer><span class="logo" aria-hidden="true">TIL<b>TY</b></span><p>© <span id="ano"></span> DJ Tilty</p></footer>
+
+<aside class="player" aria-label="Player">
+  <div class="faixa"><img src="img/tilty-rosto.jpg" width="240" height="240" alt=""><div aria-live="polite"><strong id="p-titulo"></strong><span id="p-detalhe"></span></div></div>
+  <div class="onda"><canvas id="onda" aria-hidden="true"></canvas><input id="busca" type="range" min="0" max="1000" value="0" aria-label="Posição da música"></div>
+  <div class="controles">
+    <button id="anterior" aria-label="Faixa anterior"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4v16L8 12z"/></svg></button>
+    <button id="play" aria-label="Tocar"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></button>
+    <button id="proxima" aria-label="Próxima faixa"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l12 8L4 20z"/></svg></button>
+  </div>
+  <audio id="audio" preload="metadata"></audio>
+</aside>
+
+<script src="config.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

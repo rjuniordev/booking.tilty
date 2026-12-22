@@ -1,0 +1,193 @@
+(function () {
+  const S = window.SITE, $ = id => document.getElementById(id);
+  const audio = $('audio'), busca = $('busca'), canvas = $('onda');
+  const PLAY = 'M5 3l16 9-16 9z', PAUSA = 'M5 3h5v18H5zM14 3h5v18h-5z';
+  const tocaveis = S.musicas.filter(m => m.audio);
+  let atual = 0;
+
+  const el = (tag, classe, texto) => {
+    const e = document.createElement(tag);
+    if (classe) e.className = classe;
+    if (texto) e.textContent = texto;
+    return e;
+  };
+  const icone = d => {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', d); s.append(p);
+    return s;
+  };
+  const externo = u => /^https?:/i.test(u);
+
+  // Links de compartilhamento viram links de download direto
+  function linkDownload(u) {
+    const drive = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/);
+    if (drive) return 'https://drive.google.com/uc?export=download&id=' + drive[1];
+    if (/dropbox\.com/.test(u)) { const x = new URL(u); x.searchParams.set('dl', '1'); return x.href; }
+    return u;
+  }
+
+  /* ---------- músicas ---------- */
+  S.musicas.forEach(m => {
+    const li = el('li'), texto = el('div');
+    const completo = m.titulo + (m.detalhe ? ' (' + m.detalhe + ')' : '');
+    if (m.audio) {
+      const b = el('button', 'toca');
+      b.append(icone(PLAY));
+      b.onclick = () => tocaveis[atual] === m ? alternar() : tocar(tocaveis.indexOf(m));
+      m.botao = b;
+      li.append(b);
+    } else li.append(el('span'));
+    texto.append(el('h3', '', m.titulo), el('p', '', m.detalhe));
+    if (m.lancamento) texto.append(el('p', 'data', 'Lançamento ' + m.lancamento));
+    const tempo = el('span', 'tempo');
+    li.append(texto, tempo);
+    if (m.download) {
+      const a = el('a', 'pilula', 'Baixar');
+      a.href = linkDownload(m.download);
+      a.setAttribute('aria-label', 'Baixar ' + completo);
+      if (externo(a.href) && externo(m.download)) { a.target = '_blank'; a.rel = 'noopener'; }
+      else a.download = 'Tilty - ' + completo + (m.download.match(/\.\w+$/) || [''])[0];
+      li.append(a);
+    }
+    if (m.audio) {
+      const t = new Audio(); t.preload = 'metadata'; t.src = m.audio;
+      t.onloadedmetadata = () => { if (isFinite(t.duration)) tempo.textContent = Math.floor(t.duration / 60) + ':' + String(Math.floor(t.duration % 60)).padStart(2, '0'); };
+    }
+    m.linha = li; m.completo = completo;
+    $('lista').append(li);
+  });
+  $('total').textContent = S.musicas.length + (S.musicas.length === 1 ? ' faixa' : ' faixas');
+
+  /* ---------- player ---------- */
+  function carregar(i) {
+    atual = (i + tocaveis.length) % tocaveis.length;
+    const m = tocaveis[atual];
+    audio.src = m.audio;
+    $('p-titulo').textContent = m.titulo;
+    $('p-detalhe').textContent = m.detalhe || '';
+    busca.value = 0;
+    S.musicas.forEach(x => x.linha.classList.toggle('ativa', x === m));
+    estado(); desenhar();
+  }
+  const play = () => audio.play().catch(e => { if (e.name !== 'AbortError') falhou(); });
+  const falhou = () => { $('p-detalhe').textContent = 'Não consegui tocar esta faixa'; };
+  const tocar = i => { carregar(i); play(); };
+  const alternar = () => audio.paused ? play() : audio.pause();
+
+  function estado() {
+    const on = !audio.paused;
+    const pinta = (b, rotulo) => { b.querySelector('path').setAttribute('d', on ? PAUSA : PLAY); b.setAttribute('aria-label', rotulo); };
+    pinta($('play'), on ? 'Pausar' : 'Tocar');
+    pinta($('tocar-hero'), on ? 'Pausar' : 'Tocar');
+    $('tocar-hero').querySelector('span').textContent = on ? 'Pausar' : 'Tocar';
+    tocaveis.forEach((m, i) => {
+      const a = on && i === atual;
+      m.botao.querySelector('path').setAttribute('d', a ? PAUSA : PLAY);
+      m.botao.setAttribute('aria-label', (a ? 'Pausar ' : 'Tocar ') + m.completo);
+    });
+  }
+
+  function ondaDe(m) {
+    if (m.onda && m.onda.length) return m.onda;
+    let s = [...m.titulo].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
+    return m.onda = Array.from({ length: 400 }, (_, i) => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return (i < 40 || i > 370 ? 15 : 45) + s / 2 ** 32 * 50;
+    });
+  }
+
+  function desenhar() {
+    const r = window.devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w) return;
+    if (canvas.width !== Math.round(w * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); }
+    const c = canvas.getContext('2d'), dados = ondaDe(tocaveis[atual]);
+    const passo = 3, n = Math.floor(w / passo), feito = audio.duration ? audio.currentTime / audio.duration : 0;
+    c.setTransform(r, 0, 0, r, 0, 0);
+    c.clearRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) {
+      const v = dados[Math.floor(i / n * dados.length)] / 100, a = Math.max(2, v * h);
+      c.fillStyle = i / n < feito ? '#7a6620' : '#ffd21f';
+      c.fillRect(i * passo, (h - a) / 2, 2, a);
+    }
+  }
+
+  if (tocaveis.length) {
+    $('play').onclick = $('tocar-hero').onclick = alternar;
+    $('anterior').onclick = () => tocar(atual - 1);
+    $('proxima').onclick = () => tocar(atual + 1);
+    audio.onplay = audio.onpause = estado;
+    audio.onended = () => tocar(atual + 1);
+    audio.onerror = falhou;
+    audio.ontimeupdate = () => { if (audio.duration) busca.value = audio.currentTime / audio.duration * 1000; desenhar(); };
+    busca.oninput = () => { if (audio.duration) { audio.currentTime = busca.value / 1000 * audio.duration; desenhar(); } };
+    addEventListener('resize', desenhar);
+    carregar(0);
+  } else {
+    document.querySelector('.player').hidden = true;
+    document.querySelector('.player').style.display = 'none';
+    $('tocar-hero').onclick = () => $('musicas').scrollIntoView();
+  }
+
+  /* ---------- agenda ---------- */
+  if (!S.agenda.length) $('datas').append(el('li', 'vazia', 'Novas datas em breve.'));
+  S.agenda.forEach(d => {
+    const li = el('li'), t = el('div');
+    t.append(el('h3', '', d.evento), el('p', '', d.local));
+    const quando = el('div', 'dia', d.data), acoes = el('div', 'acoes');
+    if (d.dia) quando.append(el('small', '', d.dia));
+    li.append(quando, t, acoes);
+    if (d.mapa) { const a = el('a', 'pilula', 'Ver no mapa'); a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(d.mapa); a.target = '_blank'; a.rel = 'noopener'; acoes.append(a); }
+    if (d.link) { const a = el('a', 'pilula', 'Ingressos'); a.href = d.link; a.target = '_blank'; a.rel = 'noopener'; acoes.append(a); }
+    $('datas').append(li);
+  });
+
+  /* ---------- contato ---------- */
+  const c = S.contato;
+  [['WhatsApp ' + c.whatsapp.replace(/^(\d{2})(\d{2})(\d+)(\d{4})$/, '+$1 $2 $3-$4'), c.whatsapp && 'https://wa.me/' + c.whatsapp],
+   ['E-mail', c.email && 'mailto:' + c.email],
+   ['Instagram', c.instagram && 'https://instagram.com/' + c.instagram.replace('@', '')],
+   ['SoundCloud', c.soundcloud]].forEach(([nome, url]) => {
+    if (!url) return;
+    const a = el('a', 'pilula', nome); a.href = url;
+    if (externo(url)) { a.target = '_blank'; a.rel = 'noopener'; }
+    $('canais').append(a);
+  });
+  if (!$('canais').children.length) $('canais').append(el('p', '', 'Canais de contato em breve.'));
+
+  /* ---------- labels ---------- */
+  S.labels.forEach(l => {
+    const li = el('li'), item = el(l.link ? 'a' : 'div'), logo = el('img');
+    if (l.link) { item.href = l.link; item.target = '_blank'; item.rel = 'noopener'; }
+    logo.src = l.logo; logo.alt = '';
+    item.append(logo, el('h3', '', l.nome));
+    li.append(item);
+    $('selos').append(li);
+  });
+  if (!S.labels.length) $('labels').remove();
+
+  /* ---------- plataformas ---------- */
+  const LOGOS = {
+    beatport: ['Beatport', 'M21.429 17.055a7.114 7.114 0 0 1-.794 3.246 6.917 6.917 0 0 1-2.181 2.492 6.698 6.698 0 0 1-3.063 1.163 6.653 6.653 0 0 1-3.239-.434 6.796 6.796 0 0 1-2.668-1.932 7.03 7.03 0 0 1-1.481-2.983 7.124 7.124 0 0 1 .049-3.345 7.015 7.015 0 0 1 1.566-2.937l-4.626 4.73-2.421-2.479 5.201-5.265a3.791 3.791 0 0 0 1.066-2.675V0h3.41v6.613a7.172 7.172 0 0 1-.519 2.794 7.02 7.02 0 0 1-1.559 2.353l-.153.156a6.768 6.768 0 0 1 3.49-1.725 6.687 6.687 0 0 1 3.845.5 6.873 6.873 0 0 1 2.959 2.564 7.118 7.118 0 0 1 1.118 3.8Zm-3.089 0a3.89 3.89 0 0 0-.611-2.133 3.752 3.752 0 0 0-1.666-1.424 3.65 3.65 0 0 0-2.158-.233 3.704 3.704 0 0 0-1.92 1.037 3.852 3.852 0 0 0-1.031 1.955 3.908 3.908 0 0 0 .205 2.213c.282.7.76 1.299 1.374 1.721a3.672 3.672 0 0 0 2.076.647 3.637 3.637 0 0 0 2.635-1.096c.347-.351.622-.77.81-1.231.188-.461.285-.956.286-1.456Z'],
+    youtube: ['YouTube', 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'],
+    spotify: ['Spotify', 'M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z']
+  };
+  document.querySelectorAll('.plataformas').forEach(ul => {
+    Object.entries(LOGOS).forEach(([id, [nome, desenho]]) => {
+      const url = S.plataformas[id], li = el('li'), item = el(url ? 'a' : 'span');
+      if (url) { item.href = url; item.target = '_blank'; item.rel = 'noopener'; }
+      item.append(icone(desenho), el('b', '', nome));
+      li.append(item);
+      ul.append(li);
+    });
+  });
+
+  /* ---------- menu ---------- */
+  const topo = document.querySelector('.topo'), menu = document.querySelector('.menu');
+  const abrir = v => { topo.classList.toggle('aberto', v); menu.setAttribute('aria-expanded', v); menu.textContent = v ? 'Fechar' : 'Menu'; };
+  menu.onclick = () => abrir(!topo.classList.contains('aberto'));
+  $('nav').onclick = () => abrir(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
+  $('ano').textContent = new Date().getFullYear();
+})();
