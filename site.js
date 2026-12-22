@@ -143,6 +143,26 @@
     $('datas').append(li);
   });
 
+  /* ---------- fotos para flyer ---------- */
+  const BAIXAR = 'M10.5 3h3v9.2l3.4-3.4 2.1 2.1-7 7-7-7 2.1-2.1 3.4 3.4zM4 19h16v3H4z';
+  const fotos = S.fotos || { lista: [] };
+  fotos.lista.forEach(f => {
+    const li = el('li'), a = el('a'), img = el('img'), nome = el('span', '', f.nome);
+    a.href = f.arquivo; a.download = f.arquivo.split('/').pop();
+    a.setAttribute('aria-label', 'Baixar foto: ' + f.nome);
+    img.src = f.mini || f.arquivo; img.alt = 'TILTY, ' + f.nome.toLowerCase(); img.loading = 'lazy'; img.width = 560; img.height = 694;
+    nome.append(icone(BAIXAR));
+    a.append(img, nome); li.append(a);
+    $('galeria').append(li);
+  });
+  if (fotos.pacote && fotos.lista.length) {
+    const li = el('li'), a = el('a', 'todas');
+    a.href = fotos.pacote; a.download = fotos.pacote.split('/').pop();
+    a.append(icone(BAIXAR), el('strong', '', 'Baixar todas'), el('small', '', fotos.lista.length + ' fotos em um arquivo ZIP'));
+    li.append(a); $('galeria').append(li);
+  }
+  if (!fotos.lista.length) { $('fotos').remove(); document.querySelector('nav a[href="#fotos"]').remove(); }
+
   /* ---------- contato ---------- */
   const c = S.contato;
   [['WhatsApp ' + c.whatsapp.replace(/^(\d{2})(\d{2})(\d+)(\d{4})$/, '+$1 $2 $3-$4'), c.whatsapp && 'https://wa.me/' + c.whatsapp],

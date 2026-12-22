@@ -21,6 +21,21 @@ window.SITE = {
     { data: "26/12", dia: "Sábado", evento: "Maza Lounge", local: "Av. Amândio Cabral, 1078, Centro, Balneário Barra do Sul, SC", mapa: "Maza Lounge, Av. Amândio Cabral, 1078, Balneário Barra do Sul, SC" }
   ],
 
+  /* FOTOS PARA FLYER: "arquivo" é a foto que o contratante baixa; "mini" é a versão leve que aparece no site.
+     "pacote" é o ZIP com todas: ao trocar uma foto, refaça o ZIP também */
+  fotos: {
+    pacote: "fotos/tilty-fotos-flyer.zip",
+    lista: [
+      { nome: "Braços cruzados", arquivo: "fotos/tilty-bracos-cruzados.jpg", mini: "fotos/mini/tilty-bracos-cruzados.webp" },
+      { nome: "Olhando de lado", arquivo: "fotos/tilty-olhando-de-lado.jpg", mini: "fotos/mini/tilty-olhando-de-lado.webp" },
+      { nome: "Mãos juntas", arquivo: "fotos/tilty-maos-juntas.jpg", mini: "fotos/mini/tilty-maos-juntas.webp" },
+      { nome: "Segurando o capuz 1", arquivo: "fotos/tilty-segurando-capuz-1.jpg", mini: "fotos/mini/tilty-segurando-capuz-1.webp" },
+      { nome: "Segurando o capuz 2", arquivo: "fotos/tilty-segurando-capuz-2.jpg", mini: "fotos/mini/tilty-segurando-capuz-2.webp" },
+      { nome: "Ajustando os óculos 1", arquivo: "fotos/tilty-ajustando-oculos-1.jpg", mini: "fotos/mini/tilty-ajustando-oculos-1.webp" },
+      { nome: "Ajustando os óculos 2", arquivo: "fotos/tilty-ajustando-oculos-2.jpg", mini: "fotos/mini/tilty-ajustando-oculos-2.webp" }
+    ]
+  },
+
   /* LABELS por onde as músicas saem */
   labels: [
     { nome: "House Lab", logo: "img/label-house-lab.png", link: "https://soundcloud.com/houselabrcds" },
