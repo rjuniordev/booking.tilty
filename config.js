@@ -40,6 +40,6 @@ window.SITE = {
     whatsapp: "554788640735",   // só números, com DDI e DDD
     email: "",
     instagram: "",  // sem @
-    soundcloud: "https://soundcloud.com/tiltymusic"  // link completo
+    soundcloud: ""  // vazio = sem botão; o link fica na logo, em plataformas
   }
 };
