@@ -155,12 +155,6 @@
     a.append(img, nome); li.append(a);
     $('galeria').append(li);
   });
-  if (fotos.pacote && fotos.lista.length) {
-    const li = el('li'), a = el('a', 'todas');
-    a.href = fotos.pacote; a.download = fotos.pacote.split('/').pop();
-    a.append(icone(BAIXAR), el('strong', '', 'Baixar todas'), el('small', '', fotos.lista.length + ' fotos em um arquivo ZIP'));
-    li.append(a); $('galeria').append(li);
-  }
   if (!fotos.lista.length) { $('fotos').remove(); document.querySelector('nav a[href="#fotos"]').remove(); }
 
   /* ---------- contato ---------- */

@@ -21,10 +21,8 @@ window.SITE = {
     { data: "26/12", dia: "Sábado", evento: "Maza Lounge", local: "Av. Amândio Cabral, 1078, Centro, Balneário Barra do Sul, SC", mapa: "Maza Lounge, Av. Amândio Cabral, 1078, Balneário Barra do Sul, SC" }
   ],
 
-  /* FOTOS PARA FLYER: "arquivo" é a foto que o contratante baixa; "mini" é a versão leve que aparece no site.
-     "pacote" é o ZIP com todas: ao trocar uma foto, refaça o ZIP também */
+  /* FOTOS PARA FLYER: "arquivo" é a foto que o contratante baixa; "mini" é a versão leve que aparece no site. */
   fotos: {
-    pacote: "fotos/tilty-fotos-flyer.zip",
     lista: [
       { nome: "Braços cruzados", arquivo: "fotos/tilty-bracos-cruzados.jpg", mini: "fotos/mini/tilty-bracos-cruzados.webp" },
       { nome: "Olhando de lado", arquivo: "fotos/tilty-olhando-de-lado.jpg", mini: "fotos/mini/tilty-olhando-de-lado.webp" },

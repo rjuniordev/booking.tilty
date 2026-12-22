@@ -71,18 +71,16 @@ h2{font-size:clamp(40px,5vw,80px);line-height:1}
 .sobre p{font-size:clamp(19px,1.7vw,26px);line-height:1.45;margin-top:24px}
 .sobre .pilula{margin-top:36px}
 
-.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.galeria{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .galeria li{display:grid}
+.galeria li:first-child{grid-area:span 2/span 2}
+.galeria li:first-child img{flex:1;min-height:0;aspect-ratio:auto}
+.galeria li:first-child span{flex:none}
 .galeria a{display:flex;flex-direction:column;background:var(--fundo2);transition:background .25s,color .2s}
 .galeria img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--preto)}
 .galeria span{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;min-height:56px;line-height:1.25;flex:1}
 .galeria span svg{width:20px;flex:none;color:var(--amarelo)}
 .galeria a:hover{background:#262626;color:var(--amarelo)}
-.galeria .todas{background:var(--amarelo);color:#111;justify-content:flex-end;gap:8px;padding:clamp(18px,2vw,32px)}
-.galeria .todas svg{width:clamp(40px,4.4vw,72px);margin-bottom:auto}
-.galeria .todas strong{font-size:clamp(24px,2.6vw,42px);font-weight:500;line-height:1.05}
-.galeria .todas small{font-size:16px;line-height:1.3}
-.galeria .todas:hover{background:#fff;color:#111}
 
 .contato h2{font-size:clamp(40px,7.6vw,130px)}
 .canais{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;font-size:20px}
@@ -120,7 +118,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:36p
   .toca{width:48px;height:48px}.tempo{display:none}.lista .pilula{padding:0 18px;font-size:14px}
   .lista p{font-size:15px;line-height:1.4}
   #datas li{grid-template-columns:1fr;gap:14px;padding:24px 20px}
-  .galeria{grid-template-columns:1fr 1fr}.galeria span{padding:10px 12px;font-size:15px}
+  .galeria{grid-template-columns:1fr 1fr}.galeria li:first-child{grid-area:auto/span 2}.galeria li:first-child img{flex:none;aspect-ratio:4/5}.galeria span{padding:10px 12px;font-size:15px}
   .cabeca{flex-wrap:wrap;gap:8px 24px}.selos a,.selos div{gap:24px}.selos img{height:72px}
   .sobre{grid-template-columns:1fr}.sobre img{min-height:0;height:110vw}.sobre>div{padding:52px var(--margem) 60px}
   .player{grid-template-columns:1fr auto;grid-template-rows:56px 30px;gap:0 10px;align-content:center}
