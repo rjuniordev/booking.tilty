@@ -32,7 +32,7 @@ window.SITE = {
     beatport: "",
     youtube: "",
     spotify: "",
-    soundcloud: ""
+    soundcloud: "https://soundcloud.com/tiltymusic"
   },
 
   /* CONTATO: o que ficar vazio não aparece no site */
@@ -40,6 +40,6 @@ window.SITE = {
     whatsapp: "554788640735",   // só números, com DDI e DDD
     email: "",
     instagram: "",  // sem @
-    soundcloud: ""  // link completo
+    soundcloud: "https://soundcloud.com/tiltymusic"  // link completo
   }
 };
