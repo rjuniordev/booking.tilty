@@ -113,3 +113,5 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:36p
   .onda{grid-row:2;grid-column:1/-1;height:28px}.faixa img{width:44px;height:44px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.plataformas .soundcloud svg{transform:scale(1.25)}
+@media(max-width:480px){.plataformas.grandes{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:24px}.plataformas.grandes svg{width:34px;height:34px}.plataformas.grandes b{font-size:18px}.plataformas.grandes .soundcloud svg{transform:scale(1.15)}.plataformas.grandes a,.plataformas.grandes span{justify-content:flex-start}}

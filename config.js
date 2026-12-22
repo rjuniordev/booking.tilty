@@ -31,7 +31,8 @@ window.SITE = {
   plataformas: {
     beatport: "",
     youtube: "",
-    spotify: ""
+    spotify: "",
+    soundcloud: ""
   },
 
   /* CONTATO: o que ficar vazio não aparece no site */
