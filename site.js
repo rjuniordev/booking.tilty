@@ -108,7 +108,7 @@
     c.clearRect(0, 0, w, h);
     for (let i = 0; i < n; i++) {
       const v = dados[Math.floor(i / n * dados.length)] / 100, a = Math.max(2, v * h);
-      c.fillStyle = i / n < feito ? '#7a6620' : '#ffd21f';
+      c.fillStyle = i / n < feito ? '#1d5685' : '#2f9bf2';
       c.fillRect(i * passo, (h - a) / 2, 2, a);
     }
   }
