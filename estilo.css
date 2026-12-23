@@ -21,7 +21,7 @@ ul{list-style:none;padding:0}
 /* palco = a foto inteira cobrindo a área; a auréola usa as mesmas medidas, por isso acompanha a cabeça em qualquer tela */
 .palco{--w:max(100cqw,79.95cqh);position:absolute;width:var(--w);aspect-ratio:1599/2000;left:calc((100cqw - var(--w))/2);top:calc((100cqh - var(--w)*1.2508)*var(--foco))}
 .palco img{display:block;width:100%;height:100%}
-.aureola{position:absolute;inset:0;-webkit-mask:url(img/aureola-mascara.webp) 0 0/100% 100% no-repeat;mask:url(img/aureola-mascara.webp) 0 0/100% 100% no-repeat}
+.aureola{position:absolute;inset:0;-webkit-mask:url(img/aureola-mascara.webp?v=2) 0 0/100% 100% no-repeat;mask:url(img/aureola-mascara.webp?v=2) 0 0/100% 100% no-repeat}
 .aureola svg{position:absolute;left:50.7%;top:38%;width:57.6%;aspect-ratio:1;translate:-50% -50%;animation:gira 40s linear infinite}
 .chamada{position:relative;z-index:2;padding:0 var(--margem) 0 var(--recuo);margin-top:5vh}
 .marca{display:block;width:min(6.2em,100%);height:auto;margin-bottom:.5em}
@@ -114,6 +114,7 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:36p
 
 @media(max-width:1000px){.topo nav{left:auto;right:var(--margem)}}
 @media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.hero{align-items:flex-end}.chamada{padding:0 var(--margem) 56px;margin:0}}
+@media(min-width:761px) and (max-width:1200px){.acoes{flex-direction:column;align-items:flex-start;gap:10px}}
 @media(max-width:760px){
   :root{--player:104px}
   .topo{padding-top:22px;justify-content:flex-end}

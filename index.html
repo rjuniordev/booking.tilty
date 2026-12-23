@@ -9,12 +9,12 @@
 <meta property="og:url" content="https://bookingtilty.com.br/">
 <meta property="og:title" content="TILTY">
 <meta property="og:description" content="Bass house de Joinville. Ouça as faixas.">
-<meta property="og:image" content="https://bookingtilty.com.br/img/compartilhar.jpg">
-<link rel="icon" href="img/tilty-rosto.jpg">
+<meta property="og:image" content="https://bookingtilty.com.br/img/compartilhar.jpg?v=2">
+<link rel="icon" href="img/tilty-rosto.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <a class="pular" href="#musicas">Ir para as músicas</a>
@@ -35,8 +35,8 @@
     <div class="foto">
       <div class="palco">
         <picture>
-          <source media="(max-width:760px)" srcset="img/tilty-hero-m.webp">
-          <img src="img/tilty-hero.webp" width="1599" height="2000" alt="TILTY de óculos escuros, moletom claro e corrente, em preto e branco" fetchpriority="high">
+          <source media="(max-width:760px)" srcset="img/tilty-hero-m.webp?v=2">
+          <img src="img/tilty-hero.webp?v=2" width="1599" height="2000" alt="TILTY de óculos escuros, moletom claro e corrente dourada, olhando de lado" fetchpriority="high">
         </picture>
         <div class="aureola" aria-hidden="true"><svg viewBox="-460 -460 920 920"><path d="M-420.2 -187.1A460 460 0 0 1 420.2 -187.1L380.5 -187.1A438.2 438.2 0 0 0 -420.2 -187.1zM420.2 187.1A460 460 0 0 1 -420.2 187.1L-380.5 187.1A438.2 438.2 0 0 0 420.2 187.1z"/></svg></div>
       </div>
@@ -62,7 +62,7 @@
   </section>
 
   <section class="sobre" id="sobre">
-    <img src="img/tilty-sobre.webp" width="1600" height="2000" loading="lazy" alt="TILTY sentado, de óculos escuros e moletom claro, em preto e branco">
+    <img src="img/tilty-sobre.webp?v=2" width="928" height="1152" loading="lazy" alt="TILTY de óculos escuros e moletom claro, com as mãos juntas">
     <div>
       <h2>Sobre</h2>
       <p>Residente de Joinville, TILTY vem crescendo na cena com suas próprias faixas, todas em original mix.</p>
@@ -91,7 +91,7 @@
 <footer><img class="logo" src="img/tilty-logo.webp" width="900" height="344" alt="" loading="lazy"><p>© <span id="ano"></span> TILTY</p></footer>
 
 <aside class="player" aria-label="Player">
-  <div class="faixa"><img src="img/tilty-rosto.jpg" width="240" height="240" alt=""><div aria-live="polite"><strong id="p-titulo"></strong><span id="p-detalhe"></span></div></div>
+  <div class="faixa"><img src="img/tilty-rosto.jpg?v=2" width="240" height="240" alt=""><div aria-live="polite"><strong id="p-titulo"></strong><span id="p-detalhe"></span></div></div>
   <div class="onda"><canvas id="onda" aria-hidden="true"></canvas><input id="busca" type="range" min="0" max="1000" value="0" aria-label="Posição da música"></div>
   <div class="controles">
     <button id="anterior" aria-label="Faixa anterior"><svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zM20 4v16L8 12z"/></svg></button>
@@ -101,7 +101,7 @@
   <audio id="audio" preload="metadata"></audio>
 </aside>
 
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script src="site.js"></script>
 </body>
 </html>
