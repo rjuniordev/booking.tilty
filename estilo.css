@@ -10,16 +10,21 @@ ul{list-style:none;padding:0}
 .pular{position:absolute;left:-999px;z-index:20}.pular:focus{left:16px;top:16px;background:var(--amarelo);color:#111;padding:8px 16px}
 
 .topo{position:absolute;inset:0 0 auto;z-index:5;padding:clamp(24px,7.4vh,68px) var(--margem) 0;display:flex;align-items:center}
-.logo{font:italic 200 26px/1 "Exo 2",Quicksand,sans-serif;letter-spacing:-.04em}.logo b{font-weight:800}
-.topo nav{position:absolute;left:38.5%;display:flex;gap:clamp(24px,2.8vw,48px);text-transform:uppercase;font-size:14px;letter-spacing:.04em}
+.logo{display:block;width:120px;height:auto}
+.topo nav{position:absolute;left:var(--recuo);display:flex;gap:clamp(24px,2.8vw,48px);text-transform:uppercase;font-size:14px;letter-spacing:.04em}
 .topo nav a,.disponivel a{transition:color .2s}.topo nav a:hover{color:var(--amarelo)}
 .menu{display:none}
 
 .hero{position:relative;height:calc(100svh - var(--player) - 28px);min-height:560px;overflow:hidden;display:flex;align-items:center}
-.foto{position:absolute;right:0;top:0;width:66%;height:100%;object-fit:cover;object-position:50% 33%;
+.foto{position:absolute;right:0;top:0;width:66%;height:100%;container-type:size;overflow:hidden;--foco:.15;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%);animation:surge 1.6s ease-out both}
+/* palco = a foto inteira cobrindo a área; a auréola usa as mesmas medidas, por isso acompanha a cabeça em qualquer tela */
+.palco{--w:max(100cqw,79.95cqh);position:absolute;width:var(--w);aspect-ratio:1599/2000;left:calc((100cqw - var(--w))/2);top:calc((100cqh - var(--w)*1.2508)*var(--foco))}
+.palco img{display:block;width:100%;height:100%}
+.aureola{position:absolute;inset:0;-webkit-mask:url(img/aureola-mascara.webp) 0 0/100% 100% no-repeat;mask:url(img/aureola-mascara.webp) 0 0/100% 100% no-repeat}
+.aureola svg{position:absolute;left:50.7%;top:38%;width:57.6%;aspect-ratio:1;translate:-50% -50%;animation:gira 40s linear infinite}
 .chamada{position:relative;z-index:2;padding:0 var(--margem) 0 var(--recuo);margin-top:5vh}
-.sinal{width:38px;fill:none;stroke:var(--amarelo);stroke-width:2.4;margin-bottom:28px}
+.marca{display:block;width:min(6.2em,100%);height:auto;margin-bottom:.5em}
 h1,h2{font-weight:400;letter-spacing:-.015em}
 h1{font-size:clamp(42px,min(5vw,10.5vh),88px);line-height:.98;white-space:nowrap}
 h1 span,.contato h2 span{color:var(--amarelo)}
@@ -80,6 +85,9 @@ h2{font-size:clamp(40px,5vw,80px);line-height:1}
 .galeria img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--preto)}
 .galeria span{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;min-height:56px;line-height:1.25;flex:1}
 .galeria span svg{width:20px;flex:none;color:var(--amarelo)}
+.galeria .arte{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.galeria .arte img{aspect-ratio:auto;height:clamp(110px,20vw,300px);object-fit:contain;padding:clamp(20px,4vw,56px)}
+.galeria .arte .clara img{background:#fff}
 .galeria a:hover{background:#262626;color:var(--amarelo)}
 
 .contato h2{font-size:clamp(40px,7.6vw,130px)}
@@ -101,19 +109,22 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:36p
 .chamada>*{animation:entra .8s cubic-bezier(.2,.7,.2,1) both}
 .chamada>:nth-child(2){animation-delay:.08s}.chamada>:nth-child(3){animation-delay:.16s}.chamada>:nth-child(4){animation-delay:.24s}
 @keyframes entra{from{opacity:0;transform:translateY(24px)}}
+@keyframes gira{to{transform:rotate(360deg)}}
 @keyframes surge{from{opacity:0;transform:scale(1.04)}}
 
 @media(max-width:1000px){.topo nav{left:auto;right:var(--margem)}}
+@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.hero{align-items:flex-end}.chamada{padding:0 var(--margem) 56px;margin:0}}
 @media(max-width:760px){
   :root{--player:104px}
-  .topo{padding-top:22px;justify-content:space-between}
+  .topo{padding-top:22px;justify-content:flex-end}
   .menu{display:block;text-transform:uppercase;font-size:15px;min-height:44px;padding:0 0 0 20px;z-index:2}
   .topo nav{display:none;inset:0 0 auto;flex-direction:column;gap:0;background:var(--preto);padding:76px var(--margem) 20px;font-size:22px}
-  .topo nav a{padding:10px 0}.aberto nav{display:flex}.topo .logo{z-index:2}
+  .topo nav a{padding:10px 0}.aberto nav{display:flex}
   .hero{align-items:flex-end;min-height:540px}
-  .foto{width:100%;height:82%;object-position:50% 38%;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+  .foto{width:100%;height:82%;--foco:.38;-webkit-mask-image:linear-gradient(#000 38%,rgb(0 0 0/.38) 58%,transparent 90%);mask-image:linear-gradient(#000 38%,rgb(0 0 0/.38) 58%,transparent 90%)}
+  .palco{margin-top:-7cqh}
   .chamada{padding:0 var(--margem) 24px;margin:0}
-  .sinal{margin-bottom:14px}.disponivel{margin:16px 0;font-size:17px}
+  .marca{width:min(5.4em,100%);margin-bottom:.35em}.disponivel{margin:16px 0;font-size:17px}
   .lista li{grid-template-columns:48px 1fr auto;gap:14px;padding:16px}
   .toca{width:48px;height:48px}.tempo{display:none}.lista .pilula{padding:0 18px;font-size:14px}
   .lista p{font-size:15px;line-height:1.4}

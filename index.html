@@ -13,14 +13,13 @@
 <link rel="icon" href="img/tilty-rosto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,200;1,800&family=Quicksand:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <a class="pular" href="#musicas">Ir para as músicas</a>
 
 <header class="topo">
-  <a class="logo" href="#inicio" aria-label="Tilty, início">TIL<b>TY</b></a>
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav" aria-label="Principal">
     <a href="#musicas">Músicas</a>
@@ -33,13 +32,17 @@
 
 <main>
   <section class="hero" id="inicio">
-    <picture>
-      <source media="(max-width:760px)" srcset="img/tilty-hero-m.webp">
-      <img class="foto" src="img/tilty-hero.webp" width="1599" height="2000" alt="TILTY de óculos escuros, moletom claro e corrente, em preto e branco" fetchpriority="high">
-    </picture>
+    <div class="foto">
+      <div class="palco">
+        <picture>
+          <source media="(max-width:760px)" srcset="img/tilty-hero-m.webp">
+          <img src="img/tilty-hero.webp" width="1599" height="2000" alt="TILTY de óculos escuros, moletom claro e corrente, em preto e branco" fetchpriority="high">
+        </picture>
+        <div class="aureola" aria-hidden="true"><svg viewBox="-460 -460 920 920"><path d="M-420.2 -187.1A460 460 0 0 1 420.2 -187.1L380.5 -187.1A438.2 438.2 0 0 0 -420.2 -187.1zM420.2 187.1A460 460 0 0 1 -420.2 187.1L-380.5 187.1A438.2 438.2 0 0 0 420.2 187.1z"/></svg></div>
+      </div>
+    </div>
     <div class="chamada">
-      <svg class="sinal" viewBox="0 0 40 18" aria-hidden="true"><path d="M1 2l6 14 5-14 5 14 5-14 5 14 5-14 5 14"/></svg>
-      <h1>TILTY<br>Bass house<br><span>De Joinville</span></h1>
+      <h1><img class="marca" src="img/tilty-logo.webp" width="900" height="344" alt="TILTY">Bass house<br><span>De Joinville</span></h1>
       <p class="disponivel"><a href="#musicas">Disponível agora</a></p>
       <div class="acoes">
         <button class="pilula" id="tocar-hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg><span>Tocar</span></button>
@@ -85,7 +88,7 @@
   </section>
 </main>
 
-<footer><span class="logo" aria-hidden="true">TIL<b>TY</b></span><p>© <span id="ano"></span> TILTY</p></footer>
+<footer><img class="logo" src="img/tilty-logo.webp" width="900" height="344" alt="" loading="lazy"><p>© <span id="ano"></span> TILTY</p></footer>
 
 <aside class="player" aria-label="Player">
   <div class="faixa"><img src="img/tilty-rosto.jpg" width="240" height="240" alt=""><div aria-live="polite"><strong id="p-titulo"></strong><span id="p-detalhe"></span></div></div>

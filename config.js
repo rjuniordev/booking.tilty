@@ -31,6 +31,11 @@ window.SITE = {
       { nome: "Segurando o capuz 2", arquivo: "fotos/tilty-segurando-capuz-2.jpg", mini: "fotos/mini/tilty-segurando-capuz-2.webp" },
       { nome: "Ajustando os óculos 1", arquivo: "fotos/tilty-ajustando-oculos-1.jpg", mini: "fotos/mini/tilty-ajustando-oculos-1.webp" },
       { nome: "Ajustando os óculos 2", arquivo: "fotos/tilty-ajustando-oculos-2.jpg", mini: "fotos/mini/tilty-ajustando-oculos-2.webp" }
+    ],
+    /* LOGO para baixar: "clara: true" mostra o quadro com fundo branco (para a logo preta aparecer) */
+    logos: [
+      { nome: "Logo branca", arquivo: "fotos/tilty-logo-branca.png" },
+      { nome: "Logo preta", arquivo: "fotos/tilty-logo-preta.png", clara: true }
     ]
   },
 

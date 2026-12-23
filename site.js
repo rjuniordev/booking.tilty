@@ -155,6 +155,18 @@
     a.append(img, nome); li.append(a);
     $('galeria').append(li);
   });
+  if (fotos.logos && fotos.logos.length) {
+    const li = el('li', 'arte');
+    fotos.logos.forEach(l => {
+      const a = el('a', l.clara ? 'clara' : ''), img = el('img'), nome = el('span', '', l.nome);
+      a.href = l.arquivo; a.download = l.arquivo.split('/').pop();
+      a.setAttribute('aria-label', 'Baixar ' + l.nome.toLowerCase());
+      img.src = l.arquivo; img.alt = ''; img.loading = 'lazy'; img.width = 1721; img.height = 658;
+      nome.append(icone(BAIXAR));
+      a.append(img, nome); li.append(a);
+    });
+    $('galeria').append(li);
+  }
   if (!fotos.lista.length) { $('fotos').remove(); document.querySelector('nav a[href="#fotos"]').remove(); }
 
   /* ---------- contato ---------- */
