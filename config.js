@@ -53,6 +53,9 @@ window.SITE = {
     soundcloud: "https://soundcloud.com/tiltymusic"
   },
 
+  /* CONTADOR do rodapé: "inicio" é de onde a contagem parte. Não mude a "chave": ela guarda o total, e trocar zera a contagem */
+  contador: { inicio: 100, chave: "v0eb516285edd2fd0/visualizacoes" },
+
   /* CONTATO: o que ficar vazio não aparece no site */
   contato: {
     whatsapp: "554788640735",   // só números, com DDI e DDD

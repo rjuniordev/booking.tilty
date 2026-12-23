@@ -218,4 +218,17 @@
   $('nav').onclick = () => abrir(false);
   addEventListener('keydown', e => { if (e.key === 'Escape') abrir(false); });
   $('ano').textContent = new Date().getFullYear();
+
+  /* ---------- contador de visualizações ---------- */
+  if (S.contador) {
+    // no computador (localhost) só consulta, para os testes não contarem como visita
+    const teste = ['localhost', '127.0.0.1'].includes(location.hostname);
+    fetch('https://abacus.jasoncameron.dev/' + (teste ? 'get/' : 'hit/') + S.contador.chave, { cache: 'no-store', referrerPolicy: 'no-referrer' })
+      .then(r => r.ok ? r.json() : teste && r.status === 404 ? { value: 0 } : Promise.reject())
+      .then(d => {
+        $('visitas').textContent = (S.contador.inicio + d.value).toLocaleString('pt-BR') + ' visualizações';
+        $('visitas').hidden = false;
+      })
+      .catch(() => {}); // sem resposta do serviço, o contador só não aparece
+  }
 })();
