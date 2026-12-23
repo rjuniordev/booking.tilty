@@ -49,9 +49,9 @@ window.SITE = {
 
   /* PLATAFORMAS: cole o link do seu perfil. A logo aparece sempre; com o link ela vira clicável */
   plataformas: {
-    beatport: "",
-    youtube: "",
-    spotify: "",
+    beatport: "https://www.beatport.com/pt/artist/tilty/2534633",
+    youtube: "https://www.youtube.com/watch?v=-fAoQY3i5sw",
+    spotify: "https://open.spotify.com/intl-pt/artist/68jso3IvyMuFpCkwFpBbX8",
     soundcloud: "https://soundcloud.com/tiltymusic"
   },
 
