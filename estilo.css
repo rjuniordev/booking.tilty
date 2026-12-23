@@ -52,7 +52,7 @@ h2{font-size:clamp(40px,5vw,80px);line-height:1}
 .cabeca p{color:var(--suave)}
 .lista li{display:grid;grid-template-columns:64px 1fr auto auto;gap:28px;align-items:center;padding:22px 28px;background:var(--fundo2);margin-bottom:8px;transition:background .25s}
 .lista li:hover,.lista li.ativa{background:#262626}
-.lista h3{font-size:clamp(20px,2vw,28px);font-weight:500;line-height:1.2}.ativa h3{color:var(--destaque)}
+.lista h3{font-size:clamp(20px,2vw,28px);font-weight:500;line-height:1.2}#lista h3{color:var(--destaque)}
 .lista p{color:var(--suave)}
 .lista .data{color:var(--destaque);font-size:15px;line-height:1.4;margin-top:4px}
 .toca{color:#111111;width:56px;height:56px;border-radius:50%;background:var(--destaque);display:grid;place-items:center;transition:background .2s,transform .2s}
